@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "EscoMC Voting Site"
+version = "1.0.0"
+id = "artifacts/escomc"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24458
+
+[services.development]
+run = "pnpm --filter @workspace/escomc run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/escomc", "run", "build" ]
+publicDir = "artifacts/escomc/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24458"
+BASE_PATH = "/"

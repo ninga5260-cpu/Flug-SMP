@@ -1,0 +1,29 @@
+Create a premium, modern, and highly responsive Minecraft voting website for a server named "EscoMC". 
+
+Use HTML, Tailwind CSS, and FontAwesome icons. The design style should be dark and clean, similar to premium Minecraft networks (like store.bananasmp.net) but with enhanced visual effects. 
+
+Please incorporate the following specific styling, gradient, animation, and custom brand requirements:
+
+1. Colors, Gradients, & Background Watermark:
+   - Background: A deep, rich dark gradient moving from #0f172a (Slate 900) to #020617 (Slate 950).
+   - Founder Watermark: Add a large, subtle, low-opacity text overlay in the background configuration (or as a fixed, rotated background text layer) that reads "Muzammil_Escobar" to subtly brand the page background without cluttering the UI.
+   - Hero Section: A subtle glowing radial or linear gradient mesh behind the main text (using vibrant blues and deep purples).
+   - Accents: Use vibrant electric blue (#3b82f6) and cyan gradients for primary buttons.
+
+2. 3D Skin Integration:
+   - In the hero section, next to or just below the text, embed a 3D Minecraft avatar/body viewer displaying the skin for the username "NotMoonXD". 
+   - You can use a reliable public Minecraft avatar API render (like crafatar.com or minotar.net for a clean full-body 3D isometric render, or an embedded iframe skin viewer if available) so the skin stands prominently as part of the site's branding.
+
+3. Animations & Micro-interactions:
+   - Include a smooth fade-in and slide-up entry animation for the hero section, the 3D skin render, and the cards when the page loads.
+   - The "VOTE NOW" buttons should have a subtle pulsing gradient glow effect.
+   - Vote cards should feature an elegant hover animation: smoothly lifting up, deepening their drop-shadow, and expanding a glowing colorful border.
+
+4. Layout & Sections:
+   - Navbar: Logo text "EscoMC" (with "Esco" highlighted in an electric gradient), navigation links, and a prominent "Staff Portal" button that links to "https://staffs.vote".
+   - Hero Section: Split layout or centered layout featuring the bold title "Support EscoMC", a subtitle explaining voting rewards, and the visual character render of "NotMoonXD".
+   - Vote Grid: 3 glassmorphic cards (transparent background with a blur filter). Each card needs an animated icon, the voting site name, and a high-contrast "VOTE NOW" button placeholder linking to "https://staffs.vote/site1", etc.
+   - Staff Banner: A sleek banner at the bottom that reads "Are you a Staff Member? Access the internal EscoMC dashboard via staffs.vote" with an eye-catching "Staff Login" button.
+   - Footer: "© 2026 EscoMC Network. Not an official Minecraft product."
+
+Ensure all animations are hardware-accelerated (using smooth transitions/transforms) so the site remains fast, responsive, and lag-free on both mobile and desktop.
