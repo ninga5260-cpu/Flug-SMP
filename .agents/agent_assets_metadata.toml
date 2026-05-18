@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "469mEO26Sc96fbtKTmxd7"
+uri = "file://escomc-netlify.zip"
+type = "unspecified"
+title = "EscoMC — Netlify Upload (ZIP)"
