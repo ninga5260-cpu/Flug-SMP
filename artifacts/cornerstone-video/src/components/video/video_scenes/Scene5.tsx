@@ -46,11 +46,11 @@ export function Scene5() {
         >
           <div className="flex items-center gap-3">
             <span className="text-[#D4AF37] uppercase tracking-widest text-[0.8vw]">Authorized Dealer</span>
-            <span className="text-white font-medium">Zoya Khan</span>
+            <span className="text-white font-medium">Imtiaz Ahmed</span>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-[#D4AF37] uppercase tracking-widest text-[0.8vw]">Phone</span>
-            <span className="text-white">03207907891</span>
+            <span className="text-white">03221495618</span>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-[#D4AF37] uppercase tracking-widest text-[0.8vw]">Email</span>
