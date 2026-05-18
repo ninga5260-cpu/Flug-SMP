@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import {
   ExternalLink, Users, Crown, Star, Zap, Search,
   Shield, Copy, Check, MessageCircle, ShoppingBag,
@@ -58,6 +59,7 @@ const portals = [
     label: "Discord",
     desc: "Join our community server",
     href: "https://discord.gg/escomc",
+    internal: false,
     icon: MessageCircle,
     gradient: "from-indigo-500 to-blue-600",
     glow: "rgba(99,102,241,0.3)",
@@ -65,7 +67,8 @@ const portals = [
   {
     label: "Store",
     desc: "Ranks, keys & cosmetics",
-    href: "https://store.escomc.net",
+    href: "/store",
+    internal: true,
     icon: ShoppingBag,
     gradient: "from-emerald-500 to-teal-600",
     glow: "rgba(16,185,129,0.3)",
@@ -74,6 +77,7 @@ const portals = [
     label: "Website",
     desc: "News, updates & more",
     href: "https://escomc.net",
+    internal: false,
     icon: Globe,
     gradient: "from-blue-500 to-cyan-600",
     glow: "rgba(59,130,246,0.3)",
@@ -81,7 +85,8 @@ const portals = [
   {
     label: "Forums",
     desc: "Ban appeals & reports",
-    href: "https://forums.escomc.net",
+    href: "/forums",
+    internal: true,
     icon: BookOpen,
     gradient: "from-amber-500 to-orange-600",
     glow: "rgba(245,158,11,0.3)",
@@ -89,7 +94,8 @@ const portals = [
   {
     label: "Staff Portal",
     desc: "Staff-only dashboard",
-    href: "https://staffs.vote",
+    href: "/staff-login",
+    internal: true,
     icon: Shield,
     gradient: "from-violet-500 to-purple-700",
     glow: "rgba(139,92,246,0.3)",
@@ -98,6 +104,7 @@ const portals = [
     label: "Server Status",
     desc: "Check if we're online",
     href: "https://mcsrvstat.us/server/play.escomc.net",
+    internal: false,
     icon: Server,
     gradient: "from-rose-500 to-pink-700",
     glow: "rgba(244,63,94,0.3)",
@@ -462,7 +469,37 @@ export default function Home() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {portals.map((portal, i) => {
               const Icon = portal.icon;
-              return (
+              const inner = (
+                <>
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl" style={{ background: `radial-gradient(ellipse at top left, ${portal.glow}, transparent 70%)` }} />
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br ${portal.gradient} shadow-lg`}>
+                    <Icon className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm font-bold text-white">{portal.label}</p>
+                    <p className="text-xs text-white/35 mt-0.5">{portal.desc}</p>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-white/50 group-hover:translate-x-1 transition-all duration-200" />
+                </>
+              );
+              const sharedClass = "group relative rounded-2xl border border-white/[0.06] bg-[#0e1220] p-5 flex flex-col gap-3 overflow-hidden hover:border-white/[0.12] transition-all duration-200";
+              const testId = `link-portal-${portal.label.toLowerCase().replace(" ", "-")}`;
+              return portal.internal ? (
+                <motion.div
+                  key={portal.label}
+                  custom={i}
+                  variants={fadeUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                  style={{ willChange: "transform" }}
+                >
+                  <Link href={portal.href} className={sharedClass} data-testid={testId}>
+                    {inner}
+                  </Link>
+                </motion.div>
+              ) : (
                 <motion.a
                   key={portal.label}
                   href={portal.href}
@@ -474,19 +511,11 @@ export default function Home() {
                   whileInView="visible"
                   viewport={{ once: true }}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                  className="group relative rounded-2xl border border-white/[0.06] bg-[#0e1220] p-5 flex flex-col gap-3 overflow-hidden hover:border-white/[0.12] transition-all duration-200"
+                  className={sharedClass}
                   style={{ willChange: "transform" }}
-                  data-testid={`link-portal-${portal.label.toLowerCase().replace(" ", "-")}`}
+                  data-testid={testId}
                 >
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl" style={{ background: `radial-gradient(ellipse at top left, ${portal.glow}, transparent 70%)` }} />
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br ${portal.gradient} shadow-lg`}>
-                    <Icon className="w-5 h-5 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-sm font-bold text-white">{portal.label}</p>
-                    <p className="text-xs text-white/35 mt-0.5">{portal.desc}</p>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-white/20 group-hover:text-white/50 group-hover:translate-x-1 transition-all duration-200" />
+                  {inner}
                 </motion.a>
               );
             })}

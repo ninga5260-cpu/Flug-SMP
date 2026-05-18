@@ -4,6 +4,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
+import Store from "@/pages/Store";
+import Forums from "@/pages/Forums";
+import StaffLogin from "@/pages/StaffLogin";
+import StaffPortal from "@/pages/StaffPortal";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
@@ -12,15 +16,18 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/store" component={Store} />
+      <Route path="/forums" component={Forums} />
+      <Route path="/staff-login" component={StaffLogin} />
+      <Route path="/staff-portal" component={StaffPortal} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
 function App() {
-  // Ensure dark mode is strictly applied at root level
   useEffect(() => {
-    document.documentElement.classList.add('dark');
+    document.documentElement.classList.add("dark");
   }, []);
 
   return (
