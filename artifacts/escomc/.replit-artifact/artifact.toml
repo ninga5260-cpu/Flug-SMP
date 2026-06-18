@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "EscoMC Voting Site"
+title = "Flug SMP"
 version = "1.0.0"
 id = "artifacts/escomc"
 router = "path"
